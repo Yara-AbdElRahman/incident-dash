@@ -1,14 +1,11 @@
-<div class="overlay" (click)="cancel.emit()" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-  <mat-card class="dialog" (click)="$event.stopPropagation()">
-    <mat-card-header>
-      <mat-card-title id="dialog-title">{{ title() }}</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <p>{{ message() }}</p>
-    </mat-card-content>
-    <mat-card-actions align="end">
-      <button mat-button (click)="cancel.emit()">Cancel</button>
-      <button mat-raised-button color="warn" (click)="confirm.emit()">{{ confirmText() }}</button>
-    </mat-card-actions>
-  </mat-card>
+<div class="modal-backdrop show" (click)="cancel.emit()"></div>
+<div class="d-flex align-items-center justify-content-center position-fixed top-0 start-0 w-100 h-100" style="z-index: 1055;" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+  <div class="card shadow-lg p-4" style="min-width: 360px;" (click)="$event.stopPropagation()">
+    <h5 id="dialog-title" class="mb-2">{{ title() }}</h5>
+    <p class="text-secondary mb-4">{{ message() }}</p>
+    <div class="d-flex justify-content-end gap-2">
+      <button class="btn btn-light" (click)="cancel.emit()">Cancel</button>
+      <button class="btn btn-danger" (click)="confirm.emit()">{{ confirmText() }}</button>
+    </div>
+  </div>
 </div>

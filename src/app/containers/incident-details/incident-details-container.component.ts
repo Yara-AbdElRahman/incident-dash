@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, switchMap, map } from 'rxjs';
-import { MatSelectChange } from '@angular/material/select';
 import { Incident } from '../../models/incident.model';
 import { selectIncidentById, selectLoading } from '../../store/incident.selectors';
 import * as IncidentActions from '../../store/incident.actions';
@@ -27,8 +26,8 @@ export class IncidentDetailsContainerComponent {
     switchMap((id) => this.store.select(selectIncidentById(id)))
   );
 
-  onStatusChange(event: MatSelectChange): void {
-    const status = event.value as Incident['status'];
+  onStatusChange(event: Event): void {
+    const status = (event.target as HTMLSelectElement).value as Incident['status'];
     const id = this.route.snapshot.paramMap.get('id')!;
     this.store.dispatch(IncidentActions.updateStatus({ id, status }));
   }
