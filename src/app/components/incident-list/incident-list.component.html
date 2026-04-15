@@ -1,0 +1,41 @@
+<div class="container py-4" style="max-width: 1200px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h4 mb-0 d-flex align-items-center gap-2"><i class="bi bi-shield-check text-primary"></i> Incident Dashboard</h1>
+    <a routerLink="/incidents/add" class="btn btn-primary fw-semibold d-flex align-items-center gap-1"><i class="bi bi-plus-lg"></i> New Incident</a>
+  </div>
+
+  <ng-content select="[stats]"></ng-content>
+
+  <app-filter
+    [activeSeverity]="activeSeverity()"
+    [activeStatus]="activeStatus()"
+    (searchChange)="searchChange.emit($event)"
+    (severityChange)="severityChange.emit($event)"
+    (statusChange)="statusChange.emit($event)"
+  />
+
+  @if (error()) {
+    <div class="alert alert-danger d-flex align-items-center gap-2" role="alert"><i class="bi bi-exclamation-triangle-fill"></i> {{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="text-center text-secondary py-5" aria-live="polite">
+      <div class="spinner-border spinner-border-sm me-2" role="status"></div>Loading incidents...
+    </div>
+  }
+
+  <div class="row g-3" role="list" aria-label="Incident list">
+    @for (incident of incidents(); track incident.id) {
+      <div class="col-lg-4 col-md-6 col-12">
+        <app-incident-card
+          [incident]="incident"
+          (delete)="deleteIncident.emit($event)"
+        />
+      </div>
+    } @empty {
+      @if (!loading()) {
+        <div class="col-12 text-center text-secondary py-5">No incidents found.</div>
+      }
+    }
+  </div>
+</div>

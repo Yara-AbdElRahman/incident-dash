@@ -1,0 +1,59 @@
+<div class="container py-4" style="max-width: 700px;">
+  <a routerLink="/incidents" class="text-decoration-none fw-medium mb-3 d-inline-flex align-items-center gap-1">
+    <i class="bi bi-arrow-left"></i> Back to Dashboard
+  </a>
+
+  @if (loading()) {
+    <div class="alert alert-warning text-center" aria-live="polite">Updating...</div>
+  }
+
+  @if (incident(); as incident) {
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <div class="mb-3">
+          <h2 class="h5 mb-2">{{ incident.title }}</h2>
+          <div class="d-flex gap-2">
+            <span class="badge rounded-pill" [class.bg-danger]="incident.severity === 'High'"
+              [class.bg-warning]="incident.severity === 'Medium'" [class.text-dark]="incident.severity === 'Medium'"
+              [class.bg-success]="incident.severity === 'Low'">{{ incident.severity }}</span>
+            <span class="badge rounded-pill" [class.bg-danger]="incident.status === 'Open'"
+              [class.bg-warning]="incident.status === 'In Progress'" [class.text-dark]="incident.status === 'In Progress'"
+              [class.bg-success]="incident.status === 'Resolved'">{{ incident.status }}</span>
+          </div>
+        </div>
+
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item d-flex">
+            <span class="fw-semibold text-secondary me-3" style="width: 120px; flex-shrink: 0;">ID</span>
+            <span>{{ incident.id }}</span>
+          </li>
+          <li class="list-group-item d-flex">
+            <span class="fw-semibold text-secondary me-3" style="width: 120px; flex-shrink: 0;">Created</span>
+            <span>{{ incident.timestamp | date:'full' }}</span>
+          </li>
+          <li class="list-group-item d-flex">
+            <span class="fw-semibold text-secondary me-3" style="width: 120px; flex-shrink: 0;">Description</span>
+            <span>{{ incident.description }}</span>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3 pt-3 border-top">
+          <label for="status" class="fw-semibold text-secondary text-nowrap">Update Status:</label>
+          <select id="status" class="form-select" style="max-width: 200px;" [value]="incident.status" (change)="statusChange.emit($event)" aria-label="Update incident status">
+            @for (s of statuses; track s) {
+              <option [value]="s" [selected]="s === incident.status">{{ s }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+  } @else {
+    @if (!loading()) {
+      <div class="text-center text-secondary py-5">
+        <i class="bi bi-search fs-1 d-block mb-3"></i>
+        <h3>Incident not found</h3>
+        <a routerLink="/incidents" class="text-primary">Return to dashboard</a>
+      </div>
+    }
+  }
+</div>

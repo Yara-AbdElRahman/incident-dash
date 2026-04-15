@@ -1,0 +1,46 @@
+<div class="form-container">
+  <mat-card class="form-card">
+    <mat-card-content>
+      <div class="form-header">
+        <h2>Create New Incident</h2>
+        <a mat-icon-button routerLink="/incidents" aria-label="Close form">
+          <mat-icon>close</mat-icon>
+        </a>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" placeholder="Incident title" />
+          @if (form.get('title')?.hasError('required')) {
+            <mat-error>Title is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="4" placeholder="Describe the incident..."></textarea>
+          @if (form.get('description')?.hasError('minlength')) {
+            <mat-error>Minimum 10 characters required.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Severity</mat-label>
+          <mat-select formControlName="severity">
+            @for (s of severities; track s) {
+              <mat-option [value]="s">{{ s }}</mat-option>
+            }
+          </mat-select>
+          @if (form.get('severity')?.hasError('required')) {
+            <mat-error>Severity is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-actions">
+          <a mat-button routerLink="/incidents">Cancel</a>
+          <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Create Incident</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

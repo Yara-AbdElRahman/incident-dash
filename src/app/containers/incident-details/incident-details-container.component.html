@@ -1,0 +1,5 @@
+<app-incident-details
+  [incident]="(incident$ | async)!"
+  [loading]="(loading$ | async)!"
+  (statusChange)="onStatusChange($event)"
+/>

@@ -1,0 +1,22 @@
+<div class="d-flex gap-3 align-items-center flex-wrap bg-white p-3 rounded-3 shadow-sm mb-4" role="search" aria-label="Filter incidents">
+  <div class="input-group" style="min-width: 200px; flex: 1;">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input [formControl]="searchCtrl" placeholder="Search incidents..." class="form-control" aria-label="Search incidents" />
+  </div>
+  <div class="d-flex gap-1 align-items-center" role="group" aria-label="Filter by severity">
+    <label class="form-label mb-0 me-1 fw-semibold small text-secondary">Severity:</label>
+    @for (s of severities; track s) {
+      <button class="btn btn-sm" [class.btn-primary]="activeSeverity() === s" [class.btn-outline-secondary]="activeSeverity() !== s"
+        [attr.aria-pressed]="activeSeverity() === s"
+        (click)="severityChange.emit(s)">{{ s }}</button>
+    }
+  </div>
+  <div class="d-flex gap-1 align-items-center" role="group" aria-label="Filter by status">
+    <label class="form-label mb-0 me-1 fw-semibold small text-secondary">Status:</label>
+    @for (s of statuses; track s) {
+      <button class="btn btn-sm" [class.btn-primary]="activeStatus() === s" [class.btn-outline-secondary]="activeStatus() !== s"
+        [attr.aria-pressed]="activeStatus() === s"
+        (click)="statusChange.emit(s)">{{ s }}</button>
+    }
+  </div>
+</div>

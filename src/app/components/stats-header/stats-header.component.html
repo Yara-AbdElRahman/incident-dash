@@ -1,0 +1,37 @@
+<div class="d-flex gap-3 flex-wrap mb-4">
+  <div class="card shadow-sm flex-fill text-center" style="min-width: 140px; border-top: 4px solid #6c757d;">
+    <div class="card-body py-3">
+      <i class="bi bi-list-ul fs-4 text-secondary"></i>
+      <span class="d-block fs-2 fw-bold">{{ total() }}</span>
+      <span class="small text-secondary text-uppercase">Total</span>
+    </div>
+  </div>
+  <div class="card shadow-sm flex-fill text-center" style="min-width: 140px; border-top: 4px solid #dc3545;">
+    <div class="card-body py-3">
+      <i class="bi bi-exclamation-circle fs-4 text-danger"></i>
+      <span class="d-block fs-2 fw-bold text-danger">{{ openCount() }}</span>
+      <span class="small text-secondary text-uppercase">Open</span>
+    </div>
+  </div>
+  <div class="card shadow-sm flex-fill text-center" style="min-width: 140px; border-top: 4px solid #ffc107;">
+    <div class="card-body py-3">
+      <i class="bi bi-arrow-repeat fs-4 text-warning"></i>
+      <span class="d-block fs-2 fw-bold text-warning">{{ inProgressCount() }}</span>
+      <span class="small text-secondary text-uppercase">In Progress</span>
+    </div>
+  </div>
+  <div class="card shadow-sm flex-fill text-center" style="min-width: 140px; border-top: 4px solid #198754;">
+    <div class="card-body py-3">
+      <i class="bi bi-check-circle fs-4 text-success"></i>
+      <span class="d-block fs-2 fw-bold text-success">{{ resolvedCount() }}</span>
+      <span class="small text-secondary text-uppercase">Resolved</span>
+    </div>
+  </div>
+  <div class="card shadow-sm flex-fill text-center" style="min-width: 140px; border-top: 4px solid #dc3545;">
+    <div class="card-body py-3">
+      <i class="bi bi-exclamation-triangle fs-4 text-danger"></i>
+      <span class="d-block fs-2 fw-bold text-danger">{{ highCount() }}</span>
+      <span class="small text-secondary text-uppercase">High Severity</span>
+    </div>
+  </div>
+</div>

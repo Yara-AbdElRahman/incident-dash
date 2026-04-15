@@ -1,0 +1,2 @@
+/* Styled with Bootstrap */
+:host .card:hover { transform: translateY(-2px); transition: transform 0.2s; }
